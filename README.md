@@ -1,4 +1,4 @@
-# Editable real-estate website — GitHub Pages + Cloudinary
+# Editable Smart theatre — GitHub Pages + Cloudinary
 
 This is a responsive, multi-section website starter inspired by the broad editorial layout and project-led presentation of Conwest's public website. It is **not a pixel-perfect or legally authorized copy** of Conwest's proprietary site, branding, photographs, videos or text. Replace the demo brand and placeholder content with assets and copy you own or are licensed to use.
 
