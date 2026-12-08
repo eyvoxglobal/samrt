@@ -1,56 +1,144 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Company</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eyvox Global | Premium Home Theatre Manufacturing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14213d;--accent:#e0a526;--bg:#fff;--soft:#f2f4f8;--text:#2b3445}
-*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,sans-serif;color:var(--text);background:var(--bg)}
-h1,h2,h3{font-family:Archivo,sans-serif;color:var(--ink);line-height:1.1;margin:0 0 .5em}
-a{color:inherit}img{max-width:100%;display:block}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3e6ee;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font:800 1.3rem Archivo,sans-serif;color:var(--ink);text-decoration:none}
-.brand img{height:42px}nav a{margin-left:22px;text-decoration:none;font-weight:600}nav a:hover{color:var(--accent)}
-.hero{min-height:78vh;display:flex;align-items:center;padding:0 5vw;color:#fff;background:linear-gradient(135deg,#14213d,#2c4a7a) center/cover}
-.hero h1{color:#fff;font-size:clamp(2.4rem,7vw,5rem);max-width:14ch}.hero p{max-width:46ch;font-size:1.2rem}
-.btn{display:inline-block;background:var(--accent);color:var(--ink);padding:13px 26px;font-weight:700;text-decoration:none;border-radius:4px}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-section{padding:80px 5vw}.wrap{max-width:1100px;margin:auto}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.about img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft);border-radius:4px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
-.card img,.card .ph{aspect-ratio:3/2;margin-bottom:14px}
-.alt{background:var(--soft)}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.gal figure{margin:0}.gal figcaption{font-size:.9rem;padding-top:6px}
-.contact p{margin:.3em 0}
-footer{background:var(--ink);color:#cfd6e6;padding:30px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{margin-right:16px}
-.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 18px;border-radius:30px;font-weight:700;text-decoration:none;display:none}
-@media(max-width:760px){.about{grid-template-columns:1fr}nav a{margin:0 14px 0 0}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F6F1E7;--ink:#111;--amber:#C08A2E;--card:#fff;--line:#E8DFCE}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* TOPBAR like preview */
+.topbar{background:#111;color:#fff;font-size:12px;padding:9px 18px;display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:center}
+.topbar a{color:#fff}.topbar b{color:#E9C46A}
+/* HEADER like preview */
+header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:12px}
+header img{height:48px;transition:transform .4s}.header img:hover,header img:hover{transform:scale(1.05)}
+nav{display:flex;gap:20px;font-size:12px;font-weight:800;letter-spacing:.08em}
+nav a{position:relative;padding:4px 0}nav a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--amber);transition:width .3s}nav a:hover:after{width:100%}
+.btn{background:#111;color:#fff;padding:13px 20px;border-radius:999px;font-weight:800;font-size:13px;display:inline-block;transition:transform .25s,background .25s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px) scale(1.02);background:#000}
+.btn-amber{background:var(--amber);color:#fff}.btn-amber:hover{background:#a8731f}
+/* HERO - same as preview */
+.hero{position:relative;height:88vh;min-height:600px;overflow:hidden;background:#000}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;animation:kenburns 8s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.15) 55%,rgba(0,0,0,.1));display:flex;flex-direction:column;justify-content:flex-end;padding:44px;max-width:1200px;color:#fff}
+.hero-kicker{font-size:12px;letter-spacing:.22em;font-weight:800;color:#E9C46A}
+.hero h1{font-family:'Archivo Black',Inter,sans-serif;font-size:clamp(42px,7.5vw,92px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;margin:12px 0}
+.hero h1 span{display:inline-block;overflow:hidden;vertical-align:top}
+.hero h1 .char{display:inline-block;transform:translateY(110%);animation:charUp .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes charUp{to{transform:translateY(0)}}
+.hero p{max-width:640px;font-size:17px;opacity:.92}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero-dots{position:absolute;bottom:20px;right:24px;display:flex;gap:8px;z-index:5}.hero-dots button{width:11px;height:11px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer}.hero-dots button.active{background:#fff;transform:scale(1.3)}
+/* MARQUEE */
+.marquee{background:#111;color:#fff;overflow:hidden;white-space:nowrap;padding:13px 0;font-weight:900;letter-spacing:.12em;font-size:14px}
+.marquee-inner{display:inline-block;animation:marquee 18s linear infinite}.marquee-inner span{padding:0 18px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* SECTIONS - same beige Conwest style */
+section{max-width:1180px;margin:0 auto;padding:72px 22px}
+.kicker{font-size:12px;letter-spacing:.2em;font-weight:900;color:var(--amber);text-transform:uppercase}
+h2{font-family:'Archivo Black',Inter,sans-serif;font-size:clamp(32px,5.2vw,60px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin:10px 0 14px}
+h2 .word{display:inline-block;overflow:hidden;vertical-align:top}h2 .word i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}h2.inview .word i{transform:translateY(0)}
+.lead{font-size:17px;max-width:740px;color:#444}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.inview{opacity:1;transform:none}
+.img-anim{overflow:hidden;border-radius:18px}.img-anim img{transition:transform .8s,filter .8s}.img-anim:hover img{transform:scale(1.07)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.card img{width:100%;height:280px;object-fit:cover;display:block}
+.card-body{padding:20px}.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;background:#111;color:#fff;padding:6px 11px;border-radius:999px;margin:0 6px 8px 0}.pill.light{background:#F1E8D8;color:#111}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.about img{width:100%;border-radius:18px;height:460px;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}.stat{background:#111;color:#fff;padding:24px;border-radius:16px;text-align:center;transition:transform .3s}.stat:hover{transform:scale(1.03) rotate(-1deg)}.stat b{font-size:34px;display:block}
+.video{position:relative;border-radius:18px;overflow:hidden;background:#000;margin-top:22px}.video img{width:100%;height:460px;object-fit:cover;display:block;opacity:.9;transition:transform .8s}.video:hover img{transform:scale(1.04)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;border:0;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.filter button{padding:10px 16px;border:1px solid #ddd;background:#fff;border-radius:999px;cursor:pointer;font-weight:700}.filter button.active{background:#111;color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.gallery figure{border-radius:14px;overflow:hidden;background:#fff;border:1px solid #eee;transition:transform .3s}.gallery figure:hover{transform:translateY(-5px) scale(1.01)}.gallery img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .6s}.gallery figure:hover img{transform:scale(1.08)}.gallery figcaption{padding:11px 12px;font-size:13px;font-weight:700}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;transition:transform .3s}.step:hover{transform:translateY(-5px);background:#111;color:#fff}.step b{font-size:28px;display:block;color:var(--amber)}
+.dark{background:#111;color:#fff;border-radius:18px;padding:28px;margin-top:22px}
+.quot{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin-top:24px}.quot-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.opt-group{margin-bottom:16px}.opt-group b{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.1em}.opt{display:flex;flex-wrap:wrap;gap:8px}.opt button{padding:10px 14px;border:1px solid #ddd;background:#fff;border-radius:999px;cursor:pointer;font-weight:600;transition:all .25s}.opt button:hover{transform:scale(1.05)}.opt button.sel{background:#111;color:#fff;border-color:#111;transform:scale(1.03)}
+.estimate{background:#111;color:#fff;border-radius:18px;padding:26px;position:relative;overflow:hidden}.estimate:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(192,138,46,.35)}.estimate h3{font-size:32px;margin:8px 0}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.price{font-size:28px;font-weight:900;margin:10px 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:6px;font-size:15px}label{font-size:13px;font-weight:700;display:block;margin-top:12px}
+footer{background:#111;color:#fff;padding:52px 22px}.footer-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}footer img{background:#fff;padding:8px;border-radius:8px;height:54px}
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}.insta img{width:100%;height:120px;object-fit:cover;border-radius:10px;transition:transform .4s}.insta a:hover img{transform:scale(1.08) rotate(-1deg)}
+@media(max-width:850px){nav{display:none}.grid,.about,.quot,.packages,.process{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gallery,.insta{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}.hero{height:68vh}.process{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<header><a class="brand" href="#" id="brand"></a><nav id="nav"></nav></header>
-<main id="app"></main>
-<footer><div id="soc"></div><div id="foot"></div></footer>
-<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<div class="topbar"><span>📍 Muttuchira, Kottayam, Kerala</span><a href="tel:+916282962116">Call: <b>6282962116</b></a><a href="https://wa.me/919847700955">WhatsApp: <b>9847700955</b></a><a href="mailto:eyvoxglobal@gmail.com">eyvoxglobal@gmail.com</a><span>Instagram • Facebook • YouTube</span></div>
+<header><img src="images/logo.png" alt="Eyvox Global"><nav><a href="#projects">PROJECTS</a><a href="#gallery">GALLERY</a><a href="#process">PROCESS</a><a href="#technology">TECHNOLOGY</a><a href="#quotation">QUOTATION</a><a href="#contact">CONTACT</a></nav><a class="btn" href="#contact">Get Your Theatre Designed →</a></header>
+
+<div class="hero"><div class="hero-slide active"><img src="images/hero1.webp"></div><div class="hero-slide"><img src="images/hero2.webp"></div><div class="hero-slide"><img src="images/hero3.webp"></div>
+<div class="hero-overlay"><div class="hero-kicker">PREMIUM HOME THEATRE MANUFACTURING • EYVOX GLOBAL</div><h1 id="heroTitle">WE BUILD YOUR PRIVATE CINEMA</h1><p>From concept to completion, Eyvox Global designs and manufactures premium home theatres, education theatres and custom cinema spaces — engineered for perfect sound, picture and comfort.</p><div class="hero-btns"><a class="btn" href="#projects">View Projects →</a><a class="btn btn-amber" href="#contact">Get Your Theatre Designed</a></div></div>
+<div class="hero-dots"><button class="active"></button><button></button><button></button></div></div>
+
+<div class="marquee"><div class="marquee-inner"><span>HOME THEATRE ✦ EDUCATION THEATRE ✦ ROOFTOP THEATRE ✦ DOLBY ATMOS ✦ 4K LASER ✦ ACOUSTIC DESIGN ✦ </span><span>HOME THEATRE ✦ EDUCATION THEATRE ✦ ROOFTOP THEATRE ✦ DOLBY ATMOS ✦ 4K LASER ✦ ACOUSTIC DESIGN ✦ </span></div></div>
+
+<section class="reveal"><div class="kicker">About</div><h2>About Eyvox Global</h2><div class="about"><div class="img-anim"><img src="images/team.png"></div><div><p>Eyvox Global is a team of well-skilled and experienced professionals, with 10+ members specializing in different areas of theatre installation.</p><p style="margin-top:12px">With more than 12 years of experience in the home theatre field, we create professionally designed and engineered entertainment spaces. We also undertake Education Theatre projects for schools and colleges, as well as rooftop theatre projects.</p><p style="margin-top:12px">Our experience extends beyond India, with projects in UAE, Qatar, Kuwait and Saudi Arabia.</p><p style="margin-top:14px"><b>Our Team — Design, Manufacturing &amp; Installation</b></p><a class="btn" href="#contact" style="margin-top:14px">Meet Our Team →</a></div></div>
+<div class="stats"><div class="stat"><b>12+</b>Years Experience</div><div class="stat"><b>10+</b>Specialists</div><div class="stat"><b>5+</b>Countries</div><div class="stat"><b>100+</b>Custom Cinemas</div></div></section>
+
+<section class="reveal"><div class="kicker">Watch Our Work</div><h2>See Eyvox In Action</h2><p class="lead">Eyvox Global — Home Theatre Manufacturing</p><div class="video"><img src="images/hero1.webp"><a class="play" href="https://youtu.be/l00Rf9foZVY" target="_blank" rel="noopener">▶</a></div><p style="margin-top:14px"><a class="btn" href="https://youtu.be/l00Rf9foZVY" target="_blank" rel="noopener">Watch on YouTube →</a></p></section>
+
+<section id="projects" class="reveal"><div class="kicker">Portfolio</div><h2>Featured Projects</h2><div class="grid">
+<div class="card"><div class="img-anim" style="border-radius:0"><img src="images/hero1.webp" style="height:280px"></div><div class="card-body"><span class="pill">Home Theatre</span><span class="pill light">Complete</span><h3>The Obsidian Room</h3><p>Dark luxury private cinema with Dolby Atmos and acoustic design.</p></div></div>
+<div class="card"><div class="img-anim" style="border-radius:0"><img src="images/hero2.webp" style="height:280px"></div><div class="card-body"><span class="pill">Home Theatre</span><span class="pill light">Premium</span><h3>Starlight Cinema</h3><p>Beige recliners, star ceiling, warm ambient lighting.</p></div></div>
+<div class="card"><div class="img-anim" style="border-radius:0"><img src="images/education.webp" style="height:280px"></div><div class="card-body"><span class="pill">Education Theatre</span><span class="pill light">Complete</span><h3>Campus Theatre</h3><p>Education theatre for schools &amp; colleges — tiered seating.</p></div></div>
+<div class="card"><div class="img-anim" style="border-radius:0"><img src="images/rooftop.webp" style="height:280px"></div><div class="card-body"><span class="pill">Rooftop Theatre</span><span class="pill light">Now Designing</span><h3>Skyline Rooftop</h3><p>Outdoor rooftop cinema at dusk with lounge seating.</p></div></div></div></section>
+
+<section id="gallery" class="reveal"><div class="kicker">Our Gallery</div><h2>Our Gallery</h2><div class="filter"><button class="active" data-f="all">All</button><button data-f="home">Home Theatre</button><button data-f="education">Education</button><button data-f="rooftop">Rooftop</button><button data-f="living">Living Room</button></div>
+<div class="gallery">
+<figure data-c="home"><img src="images/hero1.webp"><figcaption>The Obsidian Room • Home Theatre</figcaption></figure>
+<figure data-c="home"><img src="images/hero2.webp"><figcaption>Starlight Cinema • Home Theatre</figcaption></figure>
+<figure data-c="education"><img src="images/education.webp"><figcaption>Campus Theatre • Education</figcaption></figure>
+<figure data-c="rooftop"><img src="images/rooftop.webp"><figcaption>Skyline Rooftop • Rooftop</figcaption></figure>
+<figure data-c="home"><img src="images/detail.webp"><figcaption>Acoustic Detail • Home Theatre</figcaption></figure>
+<figure data-c="home"><img src="images/hero3.webp"><figcaption>Navy &amp; Gold Cinema • Home Theatre</figcaption></figure>
+<figure data-c="living"><img src="images/living1.webp"><figcaption>Family Living Theatre • Living Room</figcaption></figure>
+<figure data-c="home"><img src="images/red-star.webp"><figcaption>Red Star Ceiling Cinema • Home Theatre</figcaption></figure>
+<figure data-c="living"><img src="images/minimal.webp"><figcaption>Minimal White Cinema • Living Room</figcaption></figure></div></section>
+
+<section id="process" class="reveal"><div class="kicker">Methodology</div><h2>From Concept To Cinema</h2><p class="lead">A clear, professional process — from your first call to your first movie night.</p><div class="process"><div class="step"><b>01</b><h3>Consultation</h3><p>Room, budget &amp; vision</p></div><div class="step"><b>02</b><h3>Design</h3><p>3D design &amp; acoustics</p></div><div class="step"><b>03</b><h3>Manufacturing</h3><p>In-house production</p></div><div class="step"><b>04</b><h3>Installation</h3><p>Sound, picture &amp; interiors</p></div><div class="step"><b>05</b><h3>Handover</h3><p>Calibration &amp; support</p></div></div>
+<div class="grid"><div class="card"><div class="card-body"><h3>Our Expertise</h3><p><b>Premium Home Theatres</b> — Private cinemas designed around your room, sound and vision.<br><b>Education Theatres</b> — For schools &amp; colleges.<br><b>Rooftop Theatres</b> — Outdoor cinemas under the sky.</p></div></div><div class="card" id="technology"><div class="card-body"><h3>Cinema Technology</h3><p>4K Laser &amp; 8K Projection • Dolby Atmos Surround • Acoustic Transparent Screens • High-End AV Receivers • Cinema Grade Speakers • Smart Automation Systems</p></div></div></div>
+<div class="dark"><h3 style="font-size:22px">Cinema Technology</h3><p style="margin-top:8px">True cinema sound and picture — calibrated for your room, not just installed in it.</p></div></section>
+
+<section id="quotation" class="reveal"><div class="kicker">Instant Quotation</div><h2>Make Your Own Home Theater Quotation</h2><p class="lead">Design your dream home theatre. Select your room, seating, projector, sound and interior to get an instant quotation in INR (₹).</p>
+<div class="quot"><div class="estimate"><div class="kicker" style="color:#E9C46A">Estimated Quotation</div><h3 id="total">₹12,44,000</h3><p id="range">Expected range: ₹12,44,000 to ₹13,68,400</p><p id="summary" style="margin-top:12px">Medium (150-250 Sq.ft) • 6 Seats • 4K • 7.1 Surround Atmos • Medium Interior</p><p style="margin-top:12px;font-size:13px;opacity:.8">Indicative estimate only, in Indian Rupees. Final pricing depends on room dimensions, finishes, acoustics and site conditions.</p><p style="margin-top:16px"><a class="btn btn-amber" href="#contact">Request Detailed Quote →</a></p></div>
+<div class="quot-box"><div class="opt-group"><b>ROOM</b><div class="opt" data-key="room"><button data-v="Compact">Compact (100-150 Sq.ft)</button><button data-v="Medium" class="sel">Medium (150-250 Sq.ft)</button><button data-v="Large">Large (250-300 Sq.ft)</button></div></div>
+<div class="opt-group"><b>SEATING</b><div class="opt" data-key="seat"><button data-v="4">4</button><button data-v="6" class="sel">6</button><button data-v="8">8</button><button data-v="10">10</button><button data-v="10+">10+</button></div></div>
+<div class="opt-group"><b>PROJECTOR</b><div class="opt" data-key="proj"><button data-v="Full HD">Full HD</button><button data-v="4K" class="sel">4K</button></div></div>
+<div class="opt-group"><b>SOUND</b><div class="opt" data-key="sound"><button data-v="5.1">5.1 Surround</button><button data-v="7.1" class="sel">7.1 Surround Atmos</button><button data-v="9.1">9.1 Surround Atmos</button></div></div>
+<div class="opt-group"><b>INTERIOR</b><div class="opt" data-key="interior"><button data-v="Economic">Economic</button><button data-v="Medium" class="sel">Medium</button><button data-v="Premium">Premium</button></div></div><p style="font-size:13px;color:#666">Your selection updates instantly.</p></div></div>
+<div class="packages"><div class="card"><div class="card-body"><h3>Essential Living Theatre</h3><div class="price">From ₹4,99,000</div><p>5.1 surround, 4K projector, acoustic panels, smart lighting</p></div></div><div class="card"><div class="card-body"><h3>Signature Private Cinema ★ Most Popular</h3><div class="price">From ₹9,99,000</div><p>7.1 Dolby Atmos, 4K Laser, acoustic transparent screen, recliners</p></div></div><div class="card"><div class="card-body"><h3>Luxe Obsidian Cinema</h3><div class="price">From ₹18,50,000</div><p>9.1 Dolby Atmos, 8K / 4K Laser, star ceiling, full automation</p></div></div></div></section>
+
+<section class="reveal"><div class="kicker">Reviews</div><h2>What Our Clients Say</h2><div class="grid"><div class="card"><div class="card-body"><p>“The theatre feels like a real cinema. Sound, picture and seating are perfect.”</p><p><b>— Homeowner</b></p></div></div><div class="card"><div class="card-body"><p>“Our students love the education theatre. Clear sound and great visuals for learning.”</p><p><b>— School</b></p></div></div></div>
+<div class="faq" style="margin-top:20px"><details><summary>How long does a home theatre take?</summary><p>Typically 3-6 weeks depending on room size and interior.</p></details><details><summary>What room size do I need?</summary><p>Compact 100-150 sq.ft, Medium 150-250 sq.ft, Large 250-300 sq.ft.</p></details><details><summary>Do you handle acoustics and interiors?</summary><p>Yes — design, manufacturing, acoustics, interiors and installation.</p></details><details><summary>Do you work outside India?</summary><p>Yes — India, UAE, Qatar, Kuwait, Saudi Arabia.</p></details></div></section>
+
+<section class="reveal"><div class="kicker">Instagram Feeds</div><h2>Follow @eyvox_global On Instagram</h2><div class="insta"><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero1.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero2.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/education.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/rooftop.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero3.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/living1.webp"></a></div></section>
+
+<section id="contact" class="reveal"><div class="kicker">Information</div><h2>Get Your Theatre Designed</h2><p class="lead">Tell us about your room and let our team create a cinema designed around your space, sound and vision.</p><div class="grid"><div class="card"><div class="card-body"><h3>Eyvox Global • Home Theatre Manufacturing</h3><p>Door No. 216-B, Parangattu Building<br>Kappumthala P.O., Muttuchira<br>Kottayam, Kerala – 686613, India</p><p style="margin-top:10px"><b>Call:</b> <a href="tel:+916282962116">6282962116</a><br><b>WhatsApp:</b> <a href="https://wa.me/919847700955">9847700955</a><br><b>Email:</b> <a href="mailto:eyvoxglobal@gmail.com">eyvoxglobal@gmail.com</a><br><b>Website:</b> www.eyvoxglobal.com<br><b>Instagram:</b> @eyvox_global • <b>YouTube:</b> @Eyvoxglobal • <b>Facebook:</b> eyvoxglobal</p></div></div><div class="card"><div class="card-body"><form onsubmit="alert('Thank you! Please contact us on WhatsApp 9847700955 or Call 6282962116 for fastest reply.');return false;"><label>Name<input required></label><label>Phone<input required></label><label>City<input></label><label>Room Size<select><option>Compact (100-150 Sq.ft)</option><option>Medium (150-250 Sq.ft)</option><option>Large (250-300 Sq.ft)</option></select></label><label>Message<textarea rows="3"></textarea></label><button class="btn" style="margin-top:14px;border:0;cursor:pointer">Submit Enquiry</button></form></div></div></div></section>
+<footer><div class="footer-grid"><div><img src="images/logo.png"><p style="margin-top:12px">Eyvox Global — Premium Home Theatre Manufacturing<br>Door No. 216-B, Parangattu Building, Kappumthala P.O., Muttuchira, Kottayam, Kerala – 686613, India</p></div><div><h3>Contact</h3><p>Call: 6282962116<br>WhatsApp: 9847700955<br>Email: eyvoxglobal@gmail.com<br>www.eyvoxglobal.com</p></div><div><h3>Follow</h3><p>Instagram: @eyvox_global<br>YouTube: @Eyvoxglobal<br>Facebook: eyvoxglobal</p></div></div><p style="text-align:center;margin-top:24px;opacity:.7">© 2026 Eyvox Global. All rights reserved.</p></footer>
 <script>
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const img=(u,alt,cls='')=>u?`<img class="${cls}" src="${esc(u)}" alt="${esc(alt)}" loading="lazy">`:`<div class="ph ${cls}"></div>`;
-fetch('content.json?'+Date.now()).then(r=>r.json()).then(c=>{
- document.title=c.siteName;
- $('brand').innerHTML=(c.logo?`<img src="${esc(c.logo)}" alt="">`:'')+esc(c.siteName);
- $('nav').innerHTML=c.nav.map(n=>`<a href="${esc(n.link)}">${esc(n.label)}</a>`).join('');
- const h=c.hero,a=c.about,k=c.contact;
- $('app').innerHTML=`
- <div class="hero" style="${h.image?`background-image:linear-gradient(rgba(10,18,40,.55),rgba(10,18,40,.55)),url('${esc(h.image)}')`:''}"><div><h1>${esc(h.title)}</h1><p>${esc(h.subtitle)}</p><a class="btn" href="${esc(h.buttonLink)}">${esc(h.buttonText)}</a></div></div>
- <section id="about"><div class="wrap about"><div><h2>${esc(a.heading)}</h2><p>${esc(a.text)}</p></div>${img(a.image,a.heading)}</div></section>
- <section id="services" class="alt"><div class="wrap"><h2>Services</h2><div class="cards">${c.services.map(s=>`<div class="card">${img(s.image,s.title)}<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div></section>
- <section id="gallery"><div class="wrap"><h2>Gallery</h2><div class="gal">${c.gallery.map(g=>`<figure>${img(g.image,g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div></div></section>
- <section id="contact" class="alt contact"><div class="wrap"><h2>${esc(k.heading)}</h2>
- <p>Phone: <a href="tel:${esc(k.phone.replace(/\s/g,''))}">${esc(k.phone)}</a></p><p>Email: <a href="mailto:${esc(k.email)}">${esc(k.email)}</a></p><p>${esc(k.address)}</p>${k.mapLink?`<p><a href="${esc(k.mapLink)}" target="_blank" rel="noopener">View on map</a></p>`:''}</div></section>`;
- $('soc').innerHTML=c.social.map(s=>`<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('');
- $('foot').textContent=c.footer;
- if(k.whatsapp){const w=$('wa');w.href='https://wa.me/'+k.whatsapp.replace(/\D/g,'');w.style.display='block'}
-}).catch(()=>$('app').innerHTML='<section><p>Could not load content.json.</p></section>');
+// Hero letters animation - split WE BUILD YOUR PRIVATE CINEMA into chars
+const heroTitle=document.getElementById('heroTitle'); const text=heroTitle.textContent; heroTitle.innerHTML='';
+text.split('').forEach((ch,i)=>{const s=document.createElement('span'); if(ch===' '){s.innerHTML='&nbsp;'; heroTitle.appendChild(s); return;} const c=document.createElement('span'); c.className='char'; c.textContent=ch; c.style.animationDelay=(i*0.04)+'s'; s.appendChild(c); heroTitle.appendChild(s);});
+// Hero carousel
+let idx=0; const slides=document.querySelectorAll('.hero-slide'); const dots=document.querySelectorAll('.hero-dots button');
+function show(n){idx=n%slides.length; slides.forEach((s,i)=>s.classList.toggle('active',i===idx)); dots.forEach((d,i)=>d.classList.toggle('active',i===idx));}
+setInterval(()=>show(idx+1),5000); dots.forEach((d,i)=>d.onclick=()=>show(i);
+// Scroll reveal + heading word animation
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');}}),{threshold:0.15});
+document.querySelectorAll('.reveal, h2').forEach(el=>io.observe(el));
+document.querySelectorAll('section h2').forEach(h=>{if(h.id==='heroTitle')return; const words=h.textContent.trim().split(' '); h.innerHTML=''; words.forEach((w,i)=>{const ws=document.createElement('span'); ws.className='word'; const inner=document.createElement('i'); inner.textContent=w; inner.style.transitionDelay=(i*0.08)+'s'; ws.appendChild(inner); h.appendChild(ws); h.appendChild(document.createTextNode(' '));});});
+// Gallery filter
+document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const f=b.dataset.f; document.querySelectorAll('.gallery figure').forEach(fig=>{fig.style.display=(f==='all'||fig.dataset.c===f)?'':'none'; fig.style.animation='none'; void fig.offsetWidth; fig.style.animation='';});});
+// Quotation
+const base={'Compact':{'Economic':399000,'Medium':549000,'Premium':799000},'Medium':{'Economic':599000,'Medium':799000,'Premium':1150000},'Large':{'Economic':799000,'Medium':1050000,'Premium':1550000}};
+const seatAdd={'4':0,'6':120000,'8':240000,'10':360000,'10+':480000}; const projAdd={'Full HD':0,'4K':150000}; const soundAdd={'5.1':0,'7.1':175000,'9.1':325000};
+const state={room:'Medium',seat:'6',proj:'4K',sound:'7.1',interior:'Medium'};
+document.querySelectorAll('.opt').forEach(g=>{g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return; g.querySelectorAll('button').forEach(b=>b.classList.remove('sel')); e.target.classList.add('sel'); state[g.dataset.key]=e.target.dataset.v; update();});});
+function fmt(n){return '₹'+n.toLocaleString('en-IN')}
+function update(){const total=base[state.room][state.interior]+seatAdd[state.seat]+projAdd[state.proj]+soundAdd[state.sound]; const hi=Math.round(total*1.10/1000)*1000; document.getElementById('total').textContent=fmt(total); document.getElementById('range').textContent=`Expected range: ${fmt(total)} to ${fmt(hi)}`; const roomLabel=state.room==='Compact'?'Compact (100-150 Sq.ft)':state.room==='Medium'?'Medium (150-250 Sq.ft)':'Large (250-300 Sq.ft)'; const soundLabel=state.sound==='5.1'?'5.1 Surround':state.sound==='7.1'?'7.1 Surround Atmos':'9.1 Surround Atmos'; document.getElementById('summary').textContent=`${roomLabel} • ${state.seat} Seats • ${state.proj} • ${soundLabel} • ${state.interior} Interior`;}
+update();
 </script></body></html>
