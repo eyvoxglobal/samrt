@@ -32,9 +32,9 @@ nav a{position:relative;padding:4px 0}nav a:after{content:"";position:absolute;l
 section{max-width:1180px;margin:0 auto;padding:72px 22px}
 .kicker{font-size:12px;letter-spacing:.2em;font-weight:900;color:var(--amber);text-transform:uppercase}
 h2{font-family:'Archivo Black',Inter,sans-serif;font-size:clamp(30px,5.2vw,58px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin:10px 0 14px}
-h2 .word{display:inline-block;overflow:hidden;vertical-align:top}h2 .word i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}h2.inview .word i{transform:translateY(0)}
+h2 .word{display:inline-block;overflow:hidden;vertical-align:top}h2 .word i{display:inline-block;font-style:normal;transform:none} h2.inview .word i{transform:none}
 .lead{font-size:17px;max-width:760px;color:#444}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.inview{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}.reveal.inview{opacity:1;transform:none}
 .img-anim{overflow:hidden;border-radius:18px}.img-anim img{transition:transform .8s}.img-anim:hover img{transform:scale(1.07)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
@@ -59,6 +59,21 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 footer{background:#111;color:#fff;padding:52px 22px}.footer-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}footer img{background:#fff;padding:8px;border-radius:8px;height:54px}
 .insta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}.insta img{width:100%;height:120px;object-fit:cover;border-radius:10px;transition:transform .4s}.insta a:hover img{transform:scale(1.08) rotate(-1deg)}
 @media(max-width:850px){nav{display:none}.grid,.about,.quot,.packages,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gallery,.insta{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}.hero{height:68vh}.process{grid-template-columns:repeat(2,1fr)}}
+
+/* ENTRANCE ANIMATIONS - safe: visible by default, animate only when .inview added */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+section{opacity:1}
+section.anim-section.inview{animation:fadeUp .85s cubic-bezier(.2,.8,.2,1) both}
+section.anim-section.inview h2{animation:fadeUp .7s .1s both}
+.card.anim-box.inview, .step.anim-box.inview, .stat.anim-box.inview, .gallery figure.anim-box.inview{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
+.estimate.anim-box.inview, .quot-box.anim-box.inview, .dark.anim-box.inview, .video.anim-box.inview{animation:scaleIn .8s cubic-bezier(.2,.8,.2,1) both}
+.faq details.anim-box.inview{animation:fadeLeft .6s both}
+.about .img-anim.anim-box.inview{animation:fadeRight .8s both}
+.btn.anim-box.inview{animation:popIn .5s both}
 </style></head><body>
 <div class="topbar"><span>📍 Muttuchira, Kottayam, Kerala</span><a href="tel:+916282962116">Call: <b>6282962116</b></a><a href="https://wa.me/919847700955">WhatsApp: <b>9847700955</b></a><a href="mailto:eyvoxglobal@gmail.com">eyvoxglobal@gmail.com</a><span>Instagram • Facebook • YouTube</span></div>
 <header><img src="images/logo.png" alt="Eyvox Global"><nav><a href="#about">ABOUT</a><a href="#expertise">EXPERTISE</a><a href="#projects">PROJECTS</a><a href="#gallery">GALLERY</a><a href="#quotation">QUOTATION</a><a href="#contact">CONTACT</a></nav><a class="btn" href="#contact">Get Your Theatre Designed →</a></header>
@@ -69,21 +84,21 @@ footer{background:#111;color:#fff;padding:52px 22px}.footer-grid{max-width:1180p
 <div class="marquee"><div class="marquee-inner"><span>HOME THEATRE ✦ EDUCATION THEATRE ✦ ROOFTOP THEATRE ✦ DOLBY ATMOS ✦ 4K LASER ✦ ACOUSTIC DESIGN ✦ </span><span>HOME THEATRE ✦ EDUCATION THEATRE ✦ ROOFTOP THEATRE ✦ DOLBY ATMOS ✦ 4K LASER ✦ ACOUSTIC DESIGN ✦ </span></div></div>
 
 <!-- ABOUT - FULL -->
-<section id="about" class="reveal"><div class="kicker">Who We Are</div><h2>About Eyvox Global</h2><div class="about"><div><h3 style="font-size:28px;line-height:1.1">Designed.<br>Engineered.<br>Built to watch.</h3><p style="margin-top:14px">Eyvox Global is a team of well-skilled and experienced professionals, with 10+ members specializing in different areas of theatre installation. With more than 12 years of experience in the home theatre field, we create professionally designed and engineered entertainment spaces.</p><p style="margin-top:12px">We also undertake Education Theatre projects for schools and colleges, as well as rooftop theatre projects.</p><p style="margin-top:12px">Our experience extends beyond India, with projects and professional work carried out in the UAE, Qatar, Kuwait and Saudi Arabia.</p></div><div class="img-anim"><img src="images/team.png" alt="Team of Professionals"></div></div>
+<section class="anim-section" id="about" class="reveal"><div class="kicker">Who We Are</div><h2>About Eyvox Global</h2><div class="about"><div><h3 style="font-size:28px;line-height:1.1">Designed.<br>Engineered.<br>Built to watch.</h3><p style="margin-top:14px">Eyvox Global is a team of well-skilled and experienced professionals, with 10+ members specializing in different areas of theatre installation. With more than 12 years of experience in the home theatre field, we create professionally designed and engineered entertainment spaces.</p><p style="margin-top:12px">We also undertake Education Theatre projects for schools and colleges, as well as rooftop theatre projects.</p><p style="margin-top:12px">Our experience extends beyond India, with projects and professional work carried out in the UAE, Qatar, Kuwait and Saudi Arabia.</p></div><div class="img-anim"><img src="images/team.png" alt="Team of Professionals"></div></div>
 <div class="stats"><div class="stat"><b>12+</b>Years Experience</div><div class="stat"><b>10+</b>Specialists</div><div class="stat"><b>5+</b>Countries</div><div class="stat"><b>100+</b>Custom Cinemas</div></div></section>
 
 <!-- VIDEO -->
-<section class="reveal"><div class="kicker">Watch Our Work</div><h2>See Eyvox In Action</h2><p class="lead">Eyvox Global — Home Theatre Manufacturing</p><div class="video"><img src="images/hero1.webp"><a class="play" href="https://youtu.be/l00Rf9foZVY" target="_blank" rel="noopener">▶</a></div><p style="margin-top:14px"><a class="btn" href="https://youtu.be/l00Rf9foZVY" target="_blank" rel="noopener">Watch on YouTube →</a> <span style="color:#666">Video ID: l00Rf9foZVY</span></p></section>
+<section class="anim-section reveal"><div class="kicker">Watch Our Work</div><h2>See Eyvox In Action</h2><p class="lead">Eyvox Global — Home Theatre Manufacturing</p><div class="video"><img src="images/hero1.webp"><a class="play" href="https://youtu.be/l00Rf9foZVY" target="_blank" rel="noopener">▶</a></div><p style="margin-top:14px"><a class="btn" href="https://youtu.be/l00Rf9foZVY" target="_blank" rel="noopener">Watch on YouTube →</a> <span style="color:#666">Video ID: l00Rf9foZVY</span></p></section>
 
 <!-- EXPERTISE - FULL -->
-<section id="expertise" class="reveal"><div class="kicker">What We Do</div><h2>Our Expertise</h2><div class="grid3">
+<section class="anim-section" id="expertise" class="reveal"><div class="kicker">What We Do</div><h2>Our Expertise</h2><div class="grid3">
 <div class="card"><div class="card-body"><h3>Premium Home Theatres</h3><p>Private cinemas planned around your room, seating, sound and light — from a dedicated room to a refined living-space cinema.</p></div></div>
 <div class="card"><div class="card-body"><h3>Education Theatres</h3><p>Tiered auditoriums for schools and colleges, built for teaching, screenings, presentations and shared campus experiences.</p></div></div>
 <div class="card"><div class="card-body"><h3>Rooftop Theatres</h3><p>Open-air cinemas designed for evening screenings, skyline views and equipment that stands up to outdoor use.</p></div></div>
 </div></section>
 
 <!-- PROJECTS - FULL -->
-<section id="projects" class="reveal"><div class="kicker">Portfolio</div><h2>Featured Project</h2><div class="grid">
+<section class="anim-section" id="projects" class="reveal"><div class="kicker">Portfolio</div><h2>Featured Project</h2><div class="grid">
 <div class="card"><div class="img-anim" style="border-radius:0"><img src="images/hero1.webp" style="height:280px"></div><div class="card-body"><span class="pill">Home Theatre</span><span class="pill light">Complete</span><h3>The Obsidian Room</h3><p>A light-controlled private cinema with deep acoustic treatment and a large-format screen.</p><p style="margin-top:8px;font-size:13px;color:#666">Tags: Home Theatre • Now Showing • Complete</p></div></div>
 <div class="card"><div class="img-anim" style="border-radius:0"><img src="images/hero2.webp" style="height:280px"></div><div class="card-body"><span class="pill">Home Theatre</span><span class="pill light">Under Construction</span><h3>Starlight Cinema</h3><p>Plush recliners beneath a fibre-optic star ceiling, tuned for long, comfortable screenings.</p><p style="margin-top:8px;font-size:13px;color:#666">Tags: Home Theatre • Under Construction • Premium</p></div></div>
 <div class="card"><div class="img-anim" style="border-radius:0"><img src="images/education.webp" style="height:280px"></div><div class="card-body"><span class="pill">Education Theatre</span><span class="pill light">Complete</span><h3>Campus Theatre</h3><p>A tiered auditorium planned for teaching, screenings, presentations and campus events.</p><p style="margin-top:8px;font-size:13px;color:#666">Tags: Education Theatre • For Schools &amp; Colleges • Complete</p></div></div>
@@ -91,10 +106,10 @@ footer{background:#111;color:#fff;padding:52px 22px}.footer-grid{max-width:1180p
 </div></section>
 
 <!-- PROCESS -->
-<section id="process" class="reveal"><div class="kicker">Methodology</div><h2>From Concept To Cinema</h2><p class="lead">A clear, professional process — from your first call to your first movie night.</p><div class="process"><div class="step"><b>01</b><h3>Consultation</h3><p>Room, budget &amp; vision</p></div><div class="step"><b>02</b><h3>Design</h3><p>3D design &amp; acoustics</p></div><div class="step"><b>03</b><h3>Manufacturing</h3><p>In-house production</p></div><div class="step"><b>04</b><h3>Installation</h3><p>Sound, picture &amp; interiors</p></div><div class="step"><b>05</b><h3>Handover</h3><p>Calibration &amp; support</p></div></div></section>
+<section class="anim-section" id="process" class="reveal"><div class="kicker">Methodology</div><h2>From Concept To Cinema</h2><p class="lead">A clear, professional process — from your first call to your first movie night.</p><div class="process"><div class="step"><b>01</b><h3>Consultation</h3><p>Room, budget &amp; vision</p></div><div class="step"><b>02</b><h3>Design</h3><p>3D design &amp; acoustics</p></div><div class="step"><b>03</b><h3>Manufacturing</h3><p>In-house production</p></div><div class="step"><b>04</b><h3>Installation</h3><p>Sound, picture &amp; interiors</p></div><div class="step"><b>05</b><h3>Handover</h3><p>Calibration &amp; support</p></div></div></section>
 
 <!-- GALLERY - FULL -->
-<section id="gallery" class="reveal"><div class="kicker">Visuals</div><h2>Our Gallery</h2><div class="filter"><button class="active" data-f="all">All</button><button data-f="home">Home Theatre</button><button data-f="education">Education</button><button data-f="rooftop">Rooftop</button><button data-f="living">Living Room</button></div>
+<section class="anim-section" id="gallery" class="reveal"><div class="kicker">Visuals</div><h2>Our Gallery</h2><div class="filter"><button class="active" data-f="all">All</button><button data-f="home">Home Theatre</button><button data-f="education">Education</button><button data-f="rooftop">Rooftop</button><button data-f="living">Living Room</button></div>
 <div class="gallery">
 <figure data-c="home"><img src="images/hero1.webp"><figcaption>The Obsidian Room • Home Theatre</figcaption></figure>
 <figure data-c="home"><img src="images/hero2.webp"><figcaption>Starlight Cinema • Home Theatre</figcaption></figure>
@@ -108,7 +123,7 @@ footer{background:#111;color:#fff;padding:52px 22px}.footer-grid{max-width:1180p
 </div></section>
 
 <!-- QUOTATION + PACKAGES - FULL EXACT PRICES -->
-<section id="quotation" class="reveal"><div class="kicker">Instant Quotation</div><h2>Make Your Own Home Theater Quotation</h2><p class="lead">Design your dream home theatre. Select your preferred materials, seating, projector, and sound system to get an instant quotation.</p>
+<section class="anim-section" id="quotation" class="reveal"><div class="kicker">Instant Quotation</div><h2>Make Your Own Home Theater Quotation</h2><p class="lead">Design your dream home theatre. Select your preferred materials, seating, projector, and sound system to get an instant quotation.</p>
 <div class="quot"><div class="estimate"><div class="kicker" style="color:#E9C46A">Estimated Quotation</div><h3 id="total">₹12,44,000</h3><p id="range">Expected range: ₹12,44,000 to ₹13,68,400</p><p id="summary" style="margin-top:12px">Medium (150-250 Sq.ft) • 6 Seats • 4K • 7.1 Surround Atmos • Medium Interior</p><p style="margin-top:12px;font-size:13px;opacity:.8">Indicative estimate only, in Indian Rupees. Final pricing depends on room dimensions, finishes, acoustics and site conditions.</p><p style="margin-top:16px"><a class="btn btn-amber" href="#contact">Request Detailed Quote →</a></p></div>
 <div class="quot-box"><div class="opt-group"><b>ROOM</b><div class="opt" data-key="room"><button data-v="Compact">Compact (100-150 Sq.ft)</button><button data-v="Medium" class="sel">Medium (150-250 Sq.ft)</button><button data-v="Large">Large (250-300 Sq.ft)</button></div></div>
 <div class="opt-group"><b>SEATING</b><div class="opt" data-key="seat"><button data-v="4">4</button><button data-v="6" class="sel">6</button><button data-v="8">8</button><button data-v="10">10</button><button data-v="10+">10+</button></div></div>
@@ -119,13 +134,13 @@ footer{background:#111;color:#fff;padding:52px 22px}.footer-grid{max-width:1180p
 <div class="packages"><div class="card"><div class="card-body"><h3>Essential Living Theatre</h3><div class="price">₹3,99,000</div><ul><li>5.1 surround</li><li>Full HD projector</li><li>Acoustic panels</li><li>Smart lighting</li></ul></div></div><div class="card" style="border:2px solid var(--amber)"><div class="card-body"><span class="pill">★ Most Popular</span><h3>Signature Private Cinema</h3><div class="price">₹5,99,000</div><ul><li>7.1 Dolby Atmos</li><li>4K Projector</li><li>Acoustic transparent screen</li><li>Recliners</li><li>Automation</li></ul></div></div><div class="card"><div class="card-body"><h3>Luxe Obsidian Cinema</h3><div class="price">₹9,99,000</div><ul><li>9.1 Dolby Atmos</li><li>4K Laser Projector</li><li>Star ceiling</li><li>Velvet + wood acoustic design</li><li>Full automation</li></ul></div></div></div></section>
 
 <!-- TECHNOLOGY - FULL -->
-<section class="reveal"><div class="kicker">Equipment</div><h2>Cinema Technology</h2><div class="dark"><ul><li>4K Laser &amp; 8K Projection</li><li>Dolby Atmos Surround</li><li>Acoustic Transparent Screens</li><li>High-End AV Receivers</li><li>Cinema Grade Speakers</li><li>Smart Automation Systems</li></ul><p style="margin-top:12px;opacity:.8">True cinema sound and picture — calibrated for your room, not just installed in it.</p></div></section>
+<section class="anim-section reveal"><div class="kicker">Equipment</div><h2>Cinema Technology</h2><div class="dark"><ul><li>4K Laser &amp; 8K Projection</li><li>Dolby Atmos Surround</li><li>Acoustic Transparent Screens</li><li>High-End AV Receivers</li><li>Cinema Grade Speakers</li><li>Smart Automation Systems</li></ul><p style="margin-top:12px;opacity:.8">True cinema sound and picture — calibrated for your room, not just installed in it.</p></div></section>
 
 <!-- REVIEWS - FULL 3 -->
-<section class="reveal"><div class="kicker">Reviews</div><h2>What Our Clients Say</h2><div class="grid3"><div class="card"><div class="card-body"><p>“The room feels calm and completely immersive. Every detail — sound, seating and light — was planned before installation began.”</p><p style="margin-top:10px"><b>— Homeowner</b></p></div></div><div class="card"><div class="card-body"><p>“Our auditorium now supports teaching, screenings and events in one flexible space. The planning and handover were clear throughout.”</p><p style="margin-top:10px"><b>— School</b></p></div></div><div class="card"><div class="card-body"><p>“It is the room everyone gathers in. The cinema is easy to use, beautifully finished and tuned for long evenings.”</p><p style="margin-top:10px"><b>— Villa Owner</b></p></div></div></div></section>
+<section class="anim-section reveal"><div class="kicker">Reviews</div><h2>What Our Clients Say</h2><div class="grid3"><div class="card"><div class="card-body"><p>“The room feels calm and completely immersive. Every detail — sound, seating and light — was planned before installation began.”</p><p style="margin-top:10px"><b>— Homeowner</b></p></div></div><div class="card"><div class="card-body"><p>“Our auditorium now supports teaching, screenings and events in one flexible space. The planning and handover were clear throughout.”</p><p style="margin-top:10px"><b>— School</b></p></div></div><div class="card"><div class="card-body"><p>“It is the room everyone gathers in. The cinema is easy to use, beautifully finished and tuned for long evenings.”</p><p style="margin-top:10px"><b>— Villa Owner</b></p></div></div></div></section>
 
 <!-- FAQ - FULL 5 -->
-<section class="reveal"><div class="kicker">Information</div><h2>FAQ</h2><div class="faq">
+<section class="anim-section reveal"><div class="kicker">Information</div><h2>FAQ</h2><div class="faq">
 <details><summary>How long does a home theatre take?</summary><p>Timelines depend on room size, scope and finishes. After consultation, Eyvox Global provides a project plan covering design, manufacturing and installation.</p></details>
 <details><summary>What room do I need?</summary><p>A dedicated room is ideal, but compact rooms can also work well. Sightlines, seating, speaker placement and screen are planned around your actual space.</p></details>
 <details><summary>Do you handle acoustics and interiors?</summary><p>Yes. Acoustic treatment, interiors, lighting, seating layout and equipment are planned as one coordinated cinema space.</p></details>
@@ -134,20 +149,49 @@ footer{background:#111;color:#fff;padding:52px 22px}.footer-grid{max-width:1180p
 </div></section>
 
 <!-- INSTAGRAM -->
-<section class="reveal"><div class="kicker">Instagram Feeds</div><h2>Follow @eyvox_global On Instagram</h2><div class="insta"><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero1.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero2.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/education.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/rooftop.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero3.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/living1.webp"></a></div><p style="margin-top:12px"><a href="https://www.instagram.com/eyvox_global/" target="_blank" style="font-weight:800">→ Follow @eyvox_global</a> &nbsp; | &nbsp; <a href="https://www.youtube.com/@Eyvoxglobal" target="_blank" style="font-weight:800">YouTube @Eyvoxglobal</a> &nbsp; | &nbsp; <a href="https://www.facebook.com/eyvoxglobal" target="_blank" style="font-weight:800">Facebook eyvoxglobal</a></p></section>
+<section class="anim-section reveal"><div class="kicker">Instagram Feeds</div><h2>Follow @eyvox_global On Instagram</h2><div class="insta"><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero1.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero2.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/education.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/rooftop.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/hero3.webp"></a><a href="https://www.instagram.com/eyvox_global/" target="_blank"><img src="images/living1.webp"></a></div><p style="margin-top:12px"><a href="https://www.instagram.com/eyvox_global/" target="_blank" style="font-weight:800">→ Follow @eyvox_global</a> &nbsp; | &nbsp; <a href="https://www.youtube.com/@Eyvoxglobal" target="_blank" style="font-weight:800">YouTube @Eyvoxglobal</a> &nbsp; | &nbsp; <a href="https://www.facebook.com/eyvoxglobal" target="_blank" style="font-weight:800">Facebook eyvoxglobal</a></p></section>
 
 <!-- CONTACT - FULL -->
-<section id="contact" class="reveal"><div class="kicker">Information</div><h2>Get Your Theatre Designed</h2><p class="lead">Tell us about your room and let our team create a cinema designed around your space, sound and vision.</p><div class="grid"><div class="card"><div class="card-body"><h3>Eyvox Global • Home Theatre Manufacturing</h3><p style="margin-top:8px">Door No. 216-B, Parangattu Building<br>Kappumthala P.O., Muttuchira<br>Kottayam, Kerala – 686613, India</p><p style="margin-top:10px"><b>Call:</b> <a href="tel:+916282962116">6282962116</a><br><b>WhatsApp:</b> <a href="https://wa.me/919847700955">9847700955</a><br><b>Email:</b> <a href="mailto:eyvoxglobal@gmail.com">eyvoxglobal@gmail.com</a><br><b>Website:</b> www.eyvoxglobal.com<br><b>Instagram:</b> @eyvox_global • <b>YouTube:</b> @Eyvoxglobal • <b>Facebook:</b> eyvoxglobal</p><p style="margin-top:10px;font-size:13px;color:#666">Eyvox Global | Premium Home Theatre Manufacturing</p></div></div><div class="card"><div class="card-body"><form onsubmit="alert('Thank you! Please contact us on WhatsApp 9847700955 or Call 6282962116 for fastest reply.');return false;"><label>Name<input required></label><label>Phone<input required></label><label>City<input></label><label>Room Size<select><option>Compact (100-150 Sq.ft)</option><option>Medium (150-250 Sq.ft)</option><option>Large (250-300 Sq.ft)</option></select></label><label>Message<textarea rows="3"></textarea></label><button class="btn" style="margin-top:14px;border:0;cursor:pointer">Submit Enquiry</button></form></div></div></div></section>
+<section class="anim-section" id="contact" class="reveal"><div class="kicker">Information</div><h2>Get Your Theatre Designed</h2><p class="lead">Tell us about your room and let our team create a cinema designed around your space, sound and vision.</p><div class="grid"><div class="card"><div class="card-body"><h3>Eyvox Global • Home Theatre Manufacturing</h3><p style="margin-top:8px">Door No. 216-B, Parangattu Building<br>Kappumthala P.O., Muttuchira<br>Kottayam, Kerala – 686613, India</p><p style="margin-top:10px"><b>Call:</b> <a href="tel:+916282962116">6282962116</a><br><b>WhatsApp:</b> <a href="https://wa.me/919847700955">9847700955</a><br><b>Email:</b> <a href="mailto:eyvoxglobal@gmail.com">eyvoxglobal@gmail.com</a><br><b>Website:</b> www.eyvoxglobal.com<br><b>Instagram:</b> @eyvox_global • <b>YouTube:</b> @Eyvoxglobal • <b>Facebook:</b> eyvoxglobal</p><p style="margin-top:10px;font-size:13px;color:#666">Eyvox Global | Premium Home Theatre Manufacturing</p></div></div><div class="card"><div class="card-body"><form onsubmit="alert('Thank you! Please contact us on WhatsApp 9847700955 or Call 6282962116 for fastest reply.');return false;"><label>Name<input required></label><label>Phone<input required></label><label>City<input></label><label>Room Size<select><option>Compact (100-150 Sq.ft)</option><option>Medium (150-250 Sq.ft)</option><option>Large (250-300 Sq.ft)</option></select></label><label>Message<textarea rows="3"></textarea></label><button class="btn" style="margin-top:14px;border:0;cursor:pointer">Submit Enquiry</button></form></div></div></div></section>
 <footer><div class="footer-grid"><div><img src="images/logo.png"><p style="margin-top:12px">Premium Home Theatre Manufacturing. Designed, engineered and built around your space.<br><br>Door No. 216-B, Parangattu Building, Kappumthala P.O., Muttuchira, Kottayam, Kerala – 686613, India</p></div><div><h3>Contact</h3><p>Call: 6282962116<br>WhatsApp: 9847700955<br>Email: eyvoxglobal@gmail.com<br>www.eyvoxglobal.com</p></div><div><h3>Follow</h3><p>Instagram: @eyvox_global<br>YouTube: @Eyvoxglobal<br>Facebook: eyvoxglobal</p></div></div><p style="text-align:center;margin-top:24px;opacity:.7">© 2026 Eyvox Global. All rights reserved.</p></footer>
 <script>
 const heroTitle=document.getElementById('heroTitle'); const text=heroTitle.textContent; heroTitle.innerHTML='';
 text.split('').forEach((ch,i)=>{const s=document.createElement('span'); if(ch===' '){s.innerHTML='&nbsp;'; heroTitle.appendChild(s); return;} const c=document.createElement('span'); c.className='char'; c.textContent=ch; c.style.animationDelay=(i*0.04)+'s'; s.appendChild(c); heroTitle.appendChild(s);});
 let idx=0; const slides=document.querySelectorAll('.hero-slide'); const dots=document.querySelectorAll('.hero-dots button');
 function show(n){idx=n%slides.length; slides.forEach((s,i)=>s.classList.toggle('active',i===idx)); dots.forEach((d,i)=>d.classList.toggle('active',i===idx));}
-setInterval(()=>show(idx+1),5000); dots.forEach((d,i)=>d.onclick=()=>show(i);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');}}),{threshold:0.15});
-document.querySelectorAll('.reveal, h2').forEach(el=>io.observe(el));
-document.querySelectorAll('section h2').forEach(h=>{const words=h.textContent.trim().split(' '); h.innerHTML=''; words.forEach((w,i)=>{const ws=document.createElement('span'); ws.className='word'; const inner=document.createElement('i'); inner.textContent=w; inner.style.transitionDelay=(i*0.08)+'s'; ws.appendChild(inner); h.appendChild(ws); h.appendChild(document.createTextNode(' '));});});
+setInterval(()=>show(idx+1),5000); dots.forEach((d,i)=>{ d.onclick = function(){ show(i); }; });
+
+// ENTRANCE ANIMATIONS FOR ALL SECTIONS, BOXES, HEADINGS - safe, content visible even if this fails
+try{
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('inview'); io2.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('section.anim-section').forEach(function(s){ io2.observe(s); });
+  // boxes: cards, steps, stats, gallery, packages, faq, video, estimate
+  var boxes = document.querySelectorAll('.card, .step, .stat, .gallery figure, .estimate, .quot-box, .dark, .video, .faq details, .about .img-anim, .btn');
+  boxes.forEach(function(b, i){
+    b.classList.add('anim-box');
+    // stagger inside same section: delay based on position
+    var idx = Array.prototype.indexOf.call(b.parentNode.children, b);
+    b.style.animationDelay = (Math.min(idx,5)*0.08)+'s';
+    io2.observe(b);
+  });
+  // headings word animation - only if JS works, otherwise headings stay plain and visible
+  document.querySelectorAll('section h2').forEach(function(h){
+    if(h.dataset.animated) return; h.dataset.animated='1';
+    var words = h.textContent.trim().split(' ');
+    h.innerHTML='';
+    words.forEach(function(w, i){
+      var ws=document.createElement('span'); ws.className='word';
+      var inner=document.createElement('i'); inner.textContent=w;
+      inner.style.transitionDelay=(i*0.08)+'s';
+      ws.appendChild(inner); h.appendChild(ws); h.appendChild(document.createTextNode(' '));
+    });
+    io2.observe(h);
+  });
+}catch(err){ console.log('anim fallback', err); }
 document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const f=b.dataset.f; document.querySelectorAll('.gallery figure').forEach(fig=>{fig.style.display=(f==='all'||fig.dataset.c===f)?'':'none';});});
 const base={'Compact':{'Economic':399000,'Medium':549000,'Premium':799000},'Medium':{'Economic':599000,'Medium':799000,'Premium':1150000},'Large':{'Economic':799000,'Medium':1050000,'Premium':1550000}};
 const seatAdd={'4':0,'6':120000,'8':240000,'10':360000,'10+':480000}; const projAdd={'Full HD':0,'4K':150000}; const soundAdd={'5.1':0,'7.1':175000,'9.1':325000};
