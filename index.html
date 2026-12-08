@@ -1,46 +1,56 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A real estate development company creating places with purpose.">
-<title>NORTHWEST — Real People. Real Projects. Real Solutions.</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Company</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div class="loader" id="loader"><span>N.</span></div>
-<header class="header" id="top">
-  <a class="brand" href="#top" aria-label="Home"><span class="brand-mark">N</span><span id="brand-name">NORTHWEST</span></a>
-  <nav class="nav" id="nav"></nav>
-  <a class="header-cta" href="#contact">Let's talk <span>↗</span></a>
-  <button class="menu-toggle" id="menu-toggle" aria-label="Open menu"><i></i><i></i></button>
-</header>
-<main>
-<section class="hero">
-  <div class="hero-media"><img id="hero-image" alt="Modern architecture"><div class="hero-shade"></div></div>
-  <div class="hero-content wrap">
-    <p class="eyebrow light" id="hero-eyebrow"></p>
-    <h1 id="hero-title"></h1>
-    <div class="hero-bottom"><p id="hero-description"></p><div class="hero-actions"><a class="button button-lime" id="hero-cta">Explore projects <span>↗</span></a><a class="text-link light" id="hero-secondary">Who we are <span>↗</span></a></div></div>
-  </div>
-  <div class="hero-index"><span>01</span><span class="index-line"></span><span>04</span></div>
-  <a class="scroll-cue" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
-</section>
-<section class="intro section-pad" id="about">
-  <div class="wrap intro-grid">
-    <div class="intro-heading"><p class="eyebrow" id="about-eyebrow"></p><h2 id="about-title"></h2><div class="stat"><strong id="about-stat"></strong><span id="about-stat-label"></span></div></div>
-    <div class="intro-copy"><p id="about-paragraph"></p><div class="image-pair"><img id="about-image1" alt="Workspace"><img id="about-image2" alt="Architecture"></div></div>
-  </div>
-</section>
-<section class="team-band" id="team"><div class="team-image"><img id="team-image" alt="Our team"></div><div class="team-copy"><p class="eyebrow light" id="team-eyebrow"></p><h2 id="team-title"></h2><p id="team-paragraph"></p><a href="#contact" class="text-link light">Meet our people <span>↗</span></a></div></section>
-<section class="projects section-pad" id="projects"><div class="wrap">
-  <div class="section-heading"><div><p class="eyebrow" id="projects-eyebrow"></p><h2 id="projects-title"></h2></div><p id="projects-description"></p></div>
-  <div class="project-grid" id="project-grid"></div>
-</div></section>
-<section class="feature"><img id="feature-image" alt="Featured development"><div class="feature-overlay"></div><div class="feature-content wrap"><p class="eyebrow light" id="feature-eyebrow"></p><h2 id="feature-title"></h2><p id="feature-description"></p><a class="button button-lime" id="feature-button">View projects <span>↗</span></a></div></section>
-<section class="closing section-pad"><div class="wrap closing-inner"><p class="eyebrow" id="contact-eyebrow"></p><h2 id="cta-title"></h2><div class="closing-actions"><a class="button button-dark" id="cta-button">Get in touch <span>↗</span></a><a class="text-link" id="cta-secondary">Explore opportunities <span>↗</span></a></div></div></section>
-</main>
-<footer id="contact"><div class="wrap footer-main"><div class="footer-brand"><a class="brand brand-footer" href="#top"><span class="brand-mark">N</span><span id="footer-brand-name">NORTHWEST</span></a><p id="footer-tagline">REAL PEOPLE. REAL PROJECTS. REAL SOLUTIONS.</p></div><div class="footer-contact"><p class="eyebrow light">GET IN TOUCH</p><h3 id="contact-title"></h3><p id="contact-address"></p><a id="contact-phone"></a><a id="contact-email"></a><a id="contact-map" target="_blank" rel="noopener">View on map ↗</a></div><div class="footer-links"><p class="eyebrow light">EXPLORE</p><div id="footer-nav"></div><p class="eyebrow light social-label">FOLLOW ALONG</p><div id="social-links"></div></div></div><div class="wrap footer-bottom"><span id="copyright"></span><a id="privacy-link">Privacy</a><span>Designed with purpose.</span></div></footer>
-<script src="app.js"></script>
-</body></html>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--accent:#e0a526;--bg:#fff;--soft:#f2f4f8;--text:#2b3445}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,sans-serif;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-family:Archivo,sans-serif;color:var(--ink);line-height:1.1;margin:0 0 .5em}
+a{color:inherit}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3e6ee;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.3rem Archivo,sans-serif;color:var(--ink);text-decoration:none}
+.brand img{height:42px}nav a{margin-left:22px;text-decoration:none;font-weight:600}nav a:hover{color:var(--accent)}
+.hero{min-height:78vh;display:flex;align-items:center;padding:0 5vw;color:#fff;background:linear-gradient(135deg,#14213d,#2c4a7a) center/cover}
+.hero h1{color:#fff;font-size:clamp(2.4rem,7vw,5rem);max-width:14ch}.hero p{max-width:46ch;font-size:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);padding:13px 26px;font-weight:700;text-decoration:none;border-radius:4px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:80px 5vw}.wrap{max-width:1100px;margin:auto}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft);border-radius:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.card img,.card .ph{aspect-ratio:3/2;margin-bottom:14px}
+.alt{background:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.gal figure{margin:0}.gal figcaption{font-size:.9rem;padding-top:6px}
+.contact p{margin:.3em 0}
+footer{background:var(--ink);color:#cfd6e6;padding:30px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-right:16px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 18px;border-radius:30px;font-weight:700;text-decoration:none;display:none}
+@media(max-width:760px){.about{grid-template-columns:1fr}nav a{margin:0 14px 0 0}}
+</style></head><body>
+<header><a class="brand" href="#" id="brand"></a><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer><div id="soc"></div><div id="foot"></div></footer>
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=(u,alt,cls='')=>u?`<img class="${cls}" src="${esc(u)}" alt="${esc(alt)}" loading="lazy">`:`<div class="ph ${cls}"></div>`;
+fetch('content.json?'+Date.now()).then(r=>r.json()).then(c=>{
+ document.title=c.siteName;
+ $('brand').innerHTML=(c.logo?`<img src="${esc(c.logo)}" alt="">`:'')+esc(c.siteName);
+ $('nav').innerHTML=c.nav.map(n=>`<a href="${esc(n.link)}">${esc(n.label)}</a>`).join('');
+ const h=c.hero,a=c.about,k=c.contact;
+ $('app').innerHTML=`
+ <div class="hero" style="${h.image?`background-image:linear-gradient(rgba(10,18,40,.55),rgba(10,18,40,.55)),url('${esc(h.image)}')`:''}"><div><h1>${esc(h.title)}</h1><p>${esc(h.subtitle)}</p><a class="btn" href="${esc(h.buttonLink)}">${esc(h.buttonText)}</a></div></div>
+ <section id="about"><div class="wrap about"><div><h2>${esc(a.heading)}</h2><p>${esc(a.text)}</p></div>${img(a.image,a.heading)}</div></section>
+ <section id="services" class="alt"><div class="wrap"><h2>Services</h2><div class="cards">${c.services.map(s=>`<div class="card">${img(s.image,s.title)}<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div></section>
+ <section id="gallery"><div class="wrap"><h2>Gallery</h2><div class="gal">${c.gallery.map(g=>`<figure>${img(g.image,g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div></div></section>
+ <section id="contact" class="alt contact"><div class="wrap"><h2>${esc(k.heading)}</h2>
+ <p>Phone: <a href="tel:${esc(k.phone.replace(/\s/g,''))}">${esc(k.phone)}</a></p><p>Email: <a href="mailto:${esc(k.email)}">${esc(k.email)}</a></p><p>${esc(k.address)}</p>${k.mapLink?`<p><a href="${esc(k.mapLink)}" target="_blank" rel="noopener">View on map</a></p>`:''}</div></section>`;
+ $('soc').innerHTML=c.social.map(s=>`<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('');
+ $('foot').textContent=c.footer;
+ if(k.whatsapp){const w=$('wa');w.href='https://wa.me/'+k.whatsapp.replace(/\D/g,'');w.style.display='block'}
+}).catch(()=>$('app').innerHTML='<section><p>Could not load content.json.</p></section>');
+</script></body></html>

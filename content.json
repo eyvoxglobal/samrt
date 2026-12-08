@@ -1,125 +1,47 @@
 {
-  "brand": {
-    "name": "NORTHWEST",
-    "logoText": "NORTHWEST",
-    "logoUrl": "",
-    "tagline": "REAL PEOPLE. REAL PROJECTS. REAL SOLUTIONS."
-  },
-  "navigation": [
-    {
-      "label": "About",
-      "url": "#about"
-    },
-    {
-      "label": "Our Projects",
-      "url": "#projects"
-    },
-    {
-      "label": "Our Team",
-      "url": "#team"
-    },
-    {
-      "label": "Contact",
-      "url": "#contact"
-    }
+  "siteName": "Your Company",
+  "logo": "",
+  "nav": [
+    {"label": "About", "link": "#about"},
+    {"label": "Services", "link": "#services"},
+    {"label": "Gallery", "link": "#gallery"},
+    {"label": "Contact", "link": "#contact"}
   ],
   "hero": {
-    "eyebrow": "BUILDING WHAT'S NEXT",
-    "title": "Real People.<br>Real Projects.<br><em>Real Solutions.</em>",
-    "description": "Thoughtful development. Lasting relationships. Places that move communities forward.",
-    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85",
-    "ctaLabel": "Explore our projects",
-    "ctaUrl": "#projects",
-    "secondaryLabel": "Who we are",
-    "secondaryUrl": "#about"
+    "title": "Spaces built with care",
+    "subtitle": "Write a short line about what your company does.",
+    "image": "",
+    "buttonText": "Get in touch",
+    "buttonLink": "#contact"
   },
   "about": {
-    "eyebrow": "WHO WE ARE",
-    "title": "We create places with purpose.",
-    "paragraph": "We are a privately owned real estate development company focused on creating enduring places for people and businesses. Our work is grounded in collaboration, practical thinking and a commitment to doing things well.",
-    "image1": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85",
-    "image2": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=85",
-    "stat": "40+",
-    "statLabel": "YEARS OF EXPERIENCE"
+    "heading": "About us",
+    "text": "Tell visitors who you are, how long you have been working, and what makes your work different.",
+    "image": ""
   },
-  "team": {
-    "eyebrow": "GOOD PEOPLE. GREAT WORK.",
-    "title": "The people behind the places.",
-    "paragraph": "Our team brings experience, curiosity and care to every project. We believe the best outcomes come from strong relationships and shared ambition.",
-    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85"
-  },
-  "projects": {
-    "eyebrow": "A PLACE FOR WHAT'S NEXT",
-    "title": "Projects built around possibility.",
-    "description": "A selection of places shaped by our people, partners and communities.",
-    "items": [
-      {
-        "name": "The Foundry",
-        "location": "Vancouver, BC",
-        "type": "Industrial",
-        "status": "Completed",
-        "description": "A contemporary industrial destination designed for modern business.",
-        "image": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85",
-        "url": "#contact"
-      },
-      {
-        "name": "Westline Centre",
-        "location": "Burnaby, BC",
-        "type": "Commercial",
-        "status": "Leasing",
-        "description": "Flexible commercial space with a focus on access and functionality.",
-        "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
-        "url": "#contact"
-      },
-      {
-        "name": "Harbour Works",
-        "location": "Richmond, BC",
-        "type": "Industrial",
-        "status": "In Development",
-        "description": "A new-generation employment space built for growing teams.",
-        "image": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=85",
-        "url": "#contact"
-      }
-    ]
-  },
-  "feature": {
-    "eyebrow": "FEATURED DEVELOPMENT",
-    "title": "Space to do great things.",
-    "description": "Places that work hard, look forward and create lasting value.",
-    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85",
-    "buttonLabel": "View all projects",
-    "buttonUrl": "#projects"
-  },
-  "cta": {
-    "title": "Let's build something meaningful.",
-    "buttonLabel": "Get in touch",
-    "buttonUrl": "#contact",
-    "secondaryLabel": "Explore opportunities",
-    "secondaryUrl": "#team"
-  },
+  "services": [
+    {"title": "Service one", "text": "Describe this service in a sentence or two.", "image": ""},
+    {"title": "Service two", "text": "Describe this service in a sentence or two.", "image": ""},
+    {"title": "Service three", "text": "Describe this service in a sentence or two.", "image": ""}
+  ],
+  "gallery": [
+    {"image": "", "caption": "Project one"},
+    {"image": "", "caption": "Project two"},
+    {"image": "", "caption": "Project three"},
+    {"image": "", "caption": "Project four"}
+  ],
   "contact": {
-    "eyebrow": "START A CONVERSATION",
-    "title": "Let's work together.",
-    "address": "401 Example Street, Vancouver, BC, Canada",
-    "phone": "+1 604 555 0100",
-    "email": "hello@example.com",
-    "mapUrl": "https://maps.google.com",
-    "customerCare": "Customer care",
-    "customerCareUrl": "#contact"
+    "heading": "Contact us",
+    "phone": "+91 00000 00000",
+    "email": "info@example.com",
+    "address": "Your address, City, State",
+    "whatsapp": "910000000000",
+    "mapLink": ""
   },
   "social": [
-    {
-      "label": "Instagram",
-      "url": "https://instagram.com"
-    },
-    {
-      "label": "LinkedIn",
-      "url": "https://linkedin.com"
-    }
+    {"label": "Facebook", "link": "https://facebook.com"},
+    {"label": "Instagram", "link": "https://instagram.com"},
+    {"label": "YouTube", "link": "https://youtube.com"}
   ],
-  "footer": {
-    "copyright": "\u00a9 2026 NORTHWEST. All rights reserved.",
-    "privacyLabel": "Privacy",
-    "privacyUrl": "#"
-  }
+  "footer": "© 2026 Your Company. All rights reserved."
 }

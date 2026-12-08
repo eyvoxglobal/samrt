@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin</title><meta name="robots" content="noindex">
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f2f4f8;color:#222}
+.bar{position:sticky;top:0;background:#14213d;color:#fff;padding:12px 20px;display:flex;gap:12px;align-items:center;z-index:2}
+.bar b{flex:1}main{max-width:820px;margin:20px auto;padding:0 16px}
+fieldset{background:#fff;border:1px solid #d5d9e3;border-radius:6px;margin:0 0 14px;padding:12px 16px}
+legend{font-weight:700;color:#14213d;padding:0 6px}
+label{display:block;margin:10px 0 3px;font-weight:600;font-size:13px}
+input,textarea{width:100%;padding:8px;border:1px solid #bbc;border-radius:4px;font:inherit}
+textarea{min-height:80px}button{padding:8px 14px;border:0;border-radius:4px;background:#e0a526;font-weight:700;cursor:pointer}
+button.s{background:#dde;font-weight:600}button.d{background:#f6d0d0}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}.thumb{height:44px;border-radius:3px}
+.item{border-left:4px solid #e0a526;padding-left:10px;margin:10px 0}
+#msg{padding:10px 20px;display:none}
+</style></head><body>
+<div class="bar"><b>Website admin</b><button class="s" onclick="cfgBox.open=!cfgBox.open">Settings</button><button onclick="save()">Save &amp; publish</button></div>
+<div id="msg"></div>
+<main>
+<details id="cfgBox" open><summary><b>Connection settings</b> (saved in this browser only)</summary>
+<fieldset><legend>GitHub</legend>
+<label>Username</label><input id="gu"><label>Repository name</label><input id="gr"><label>Branch</label><input id="gb" value="main">
+<label>Personal access token (repo contents: read &amp; write)</label><input id="gt" type="password"></fieldset>
+<fieldset><legend>Cloudinary</legend>
+<label>Cloud name</label><input id="cn"><label>Unsigned upload preset</label><input id="cp">
+<button class="s" style="margin-top:10px" onclick="saveCfg();load()">Save settings &amp; load content</button></fieldset></details>
+<div id="ed"></div></main>
+<script>
+const $=id=>document.getElementById(id);let data=null,sha=null;
+['gu','gr','gb','gt','cn','cp'].forEach(i=>{const v=localStorage.getItem('a_'+i);if(v)$(i).value=v});
+const saveCfg=()=>['gu','gr','gb','gt','cn','cp'].forEach(i=>localStorage.setItem('a_'+i,$(i).value.trim()));
+const say=(t,bad)=>{const m=$('msg');m.textContent=t;m.style.display='block';m.style.background=bad?'#f6d0d0':'#d6f0d6'};
+const api=()=>`https://api.github.com/repos/${$('gu').value.trim()}/${$('gr').value.trim()}/contents/content.json`;
+const hdr=()=>({Authorization:'Bearer '+$('gt').value.trim(),Accept:'application/vnd.github+json'});
+async function load(){try{
+ const r=await fetch(api()+'?ref='+$('gb').value.trim()+'&t='+Date.now(),{headers:hdr()});
+ if(!r.ok)throw new Error('GitHub error '+r.status+' - check username, repo, branch and token');
+ const j=await r.json();sha=j.sha;data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+ cfgBox.open=false;draw();say('Content loaded.')}catch(e){say(e.message,1)}}
+async function save(){if(!data)return say('Load content first.',1);try{
+ const body={message:'Update content from admin',branch:$('gb').value.trim(),sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))))};
+ const r=await fetch(api(),{method:'PUT',headers:hdr(),body:JSON.stringify(body)});
+ if(!r.ok)throw new Error('Save failed ('+r.status+'). If 409, reload and try again.');
+ sha=(await r.json()).content.sha;say('Saved. The site updates in about a minute.')}catch(e){say(e.message,1)}}
+async function upload(file){const c=$('cn').value.trim(),p=$('cp').value.trim();if(!c||!p)throw new Error('Add Cloudinary settings first');
+ const f=new FormData();f.append('file',file);f.append('upload_preset',p);
+ const r=await fetch(`https://api.cloudinary.com/v1_1/${c}/image/upload`,{method:'POST',body:f});
+ const j=await r.json();if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return j.secure_url}
+const title=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
+function field(o,k,box){
+ const v=o[k];
+ if(Array.isArray(v)){const fs=document.createElement('fieldset');fs.innerHTML=`<legend>${title(k)}</legend>`;
+  const list=document.createElement('div');fs.append(list);
+  const paint=()=>{list.innerHTML='';v.forEach((it,i)=>{const d=document.createElement('div');d.className='item';
+   if(typeof it==='object')Object.keys(it).forEach(kk=>field(it,kk,d));else field(v,i,d);
+   const x=document.createElement('button');x.className='d';x.textContent='Remove';x.onclick=()=>{v.splice(i,1);paint()};d.append(x);list.append(d)})};
+  paint();const a=document.createElement('button');a.className='s';a.textContent='Add item';
+  a.onclick=()=>{const t=v[v.length-1];v.push(t&&typeof t==='object'?Object.fromEntries(Object.keys(t).map(q=>[q,''])):'');paint()};
+  fs.append(a);box.append(fs);return}
+ if(v&&typeof v==='object'){const fs=document.createElement('fieldset');fs.innerHTML=`<legend>${title(k)}</legend>`;Object.keys(v).forEach(q=>field(v,q,fs));box.append(fs);return}
+ const l=document.createElement('label');l.textContent=title(String(k));box.append(l);
+ const isImg=/image|logo/i.test(k);
+ if(!isImg&&String(v).length>70){const t=document.createElement('textarea');t.value=v;t.oninput=()=>o[k]=t.value;box.append(t);return}
+ const r=document.createElement('div');r.className='row';const i=document.createElement('input');i.value=v;i.oninput=()=>{o[k]=i.value;if(th)th.src=i.value};r.append(i);
+ let th;if(isImg){th=document.createElement('img');th.className='thumb';th.src=v;th.onerror=()=>th.style.visibility='hidden';th.onload=()=>th.style.visibility='visible';r.append(th);
+  const u=document.createElement('input');u.type='file';u.accept='image/*';u.style.maxWidth='170px';
+  u.onchange=async()=>{try{say('Uploading...');const url=await upload(u.files[0]);o[k]=i.value=url;th.src=url;say('Image uploaded. Remember to Save & publish.')}catch(e){say(e.message,1)}};r.append(u)}
+ box.append(r)}
+function draw(){const e=$('ed');e.innerHTML='';Object.keys(data).forEach(k=>field(data,k,e))}
+if($('gu').value&&$('gt').value)load();
+</script></body></html>
